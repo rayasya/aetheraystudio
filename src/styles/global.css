@@ -343,6 +343,16 @@ a {
   .btn:hover {
     transform: translateY(-1px);
   }
+  .btn:active {
+    transform: scale(0.985);
+  }
+  .btn .btn-arrow {
+    display: inline-block;
+    transition: transform 220ms ease;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
 }
 
 .btn-primary {
@@ -418,6 +428,7 @@ a {
 }
 
 .card-dark {
+  position: relative;
   background-color: var(--bg-dark);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-md);
@@ -425,6 +436,36 @@ a {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+
+.card-dark::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: -1px;
+  width: 2px;
+  background-color: var(--orange);
+  transform: scaleY(0);
+  transform-origin: 50% 0%;
+  transition: transform 260ms ease;
+}
+
+.card-dark:hover {
+  border-color: #46423D;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-dark {
+    transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+  }
+  .card-dark:hover {
+    transform: translateY(-3px);
+  }
+  .card-dark:hover::before {
+    transform: scaleY(1);
+  }
 }
 
 .section-dark .card-dark {
@@ -468,10 +509,26 @@ a {
   color: var(--text-light-muted);
 }
 
-/* Header navigasi */
+/* Header navigasi sticky + garis sinar progres gulir */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   border-bottom: 1px solid var(--line-dark);
-  background-color: var(--bg-dark);
+  background-color: rgba(18, 17, 16, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--orange);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .header-inner {
@@ -479,7 +536,63 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 76px;
+  min-height: 72px;
+}
+
+.header-status {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 1080px) {
+  .header-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.header-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--orange);
+}
+
+.site-nav a {
+  position: relative;
+  padding-block: 4px;
+  transition: color 200ms ease;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--orange);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  transition: transform 220ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='true'] {
+  color: var(--cream);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current='true']::after {
+  transform: scaleX(1);
 }
 
 .brand-link {
@@ -515,14 +628,6 @@ a {
   gap: 28px;
   font-size: 0.94rem;
   color: var(--text-muted);
-}
-
-.site-nav a {
-  transition: color 200ms ease;
-}
-
-.site-nav a:hover {
-  color: var(--cream);
 }
 
 @media (min-width: 768px) {
@@ -576,12 +681,12 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .hero-schematic {
   width: 100%;
-  max-width: 340px;
+  max-width: 380px;
   height: auto;
 }
 
@@ -591,6 +696,7 @@ a {
   letter-spacing: 0.14em;
   color: var(--text-muted);
   text-transform: uppercase;
+  text-align: center;
 }
 
 /* Kartu masalah dengan aksen baris 3 */
@@ -602,7 +708,7 @@ a {
   color: var(--orange);
 }
 
-/* Layanan — daftar vertikal besar bernomor */
+/* Layanan — daftar vertikal besar bernomor & interaktif */
 .service-list {
   list-style: none;
   padding: 0;
@@ -610,11 +716,26 @@ a {
 }
 
 .service-row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 24px;
-  padding-block: clamp(28px, 4vw, 44px);
   border-bottom: 1px solid var(--line-light);
+  transition: background-color 220ms ease;
+}
+
+.service-row[data-open='true'] {
+  background-color: rgba(234, 228, 218, 0.65);
+}
+
+.service-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  padding: clamp(26px, 3.8vw, 40px) 8px;
   align-items: start;
 }
 
@@ -624,12 +745,19 @@ a {
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--terracotta);
+  transition: transform 240ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-trigger:hover .service-num {
+    transform: translateX(5px);
+  }
 }
 
 .service-content {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .service-heading {
@@ -648,7 +776,7 @@ a {
 .service-detail {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .service-example {
@@ -656,16 +784,227 @@ a {
   color: var(--bg-dark);
 }
 
+.service-toggle-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--bg-dark);
+  flex-shrink: 0;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 240ms ease;
+}
+
+.service-trigger:hover .service-toggle-icon,
+.service-row[data-open='true'] .service-toggle-icon {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--cream);
+}
+
+.service-row[data-open='true'] .service-toggle-icon {
+  transform: rotate(45deg);
+}
+
+/* Panel detail spesifikasi layanan (transisi grid-template-rows mulus) */
+.service-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+.service-row[data-open='true'] .service-panel {
+  grid-template-rows: 1fr;
+}
+
+.service-panel-inner {
+  overflow: hidden;
+}
+
+.service-panel-body {
+  padding: 0 12px 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.service-spec-box {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-spec-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 20px;
+  font-size: 0.95rem;
+  color: var(--cream);
+}
+
+@media (min-width: 640px) {
+  .service-spec-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.service-spec-list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.service-spec-list li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-family: var(--font-mono);
+}
+
+.service-panel-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+}
+
 @media (min-width: 768px) {
-  .service-row {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 32px;
+  .service-trigger {
+    grid-template-columns: 96px minmax(0, 1fr) 44px;
+    gap: 28px;
+    padding-inline: 16px;
   }
   .service-content {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 36px;
     align-items: start;
   }
+  .service-panel-body {
+    padding: 0 16px 36px 140px;
+  }
+}
+
+/* Cara kerja — jalur interaktif 4 fase */
+.process-rail {
+  position: relative;
+  height: 2px;
+  background-color: var(--line-dark);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.process-rail-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--orange);
+  transform-origin: 0% 50%;
+  transform: scaleX(0.25);
+  transition: transform 300ms ease;
+}
+
+.process-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.process-card[aria-pressed='true'] {
+  border-color: var(--orange);
+  background-color: #25221F;
+}
+
+.process-card[aria-pressed='true'] .card-tag {
+  color: var(--orange);
+}
+
+.process-deliverable {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--line-dark);
+  border-left: 3px solid var(--orange);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.process-deliverable-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.process-deliverable-text {
+  font-size: 1rem;
+  color: var(--cream);
+}
+
+/* Pemilih topik cepat di Penutup CTA */
+.topic-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.topic-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg-dark);
+}
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topic-pill {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--bg-dark);
+  background-color: transparent;
+  color: var(--bg-dark);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.topic-pill:hover,
+.topic-pill[aria-pressed='true'] {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+}
+
+.topic-preview {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--bg-dark);
+  opacity: 0.85;
 }
 
 /* Layanan CTA strip */

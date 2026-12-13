@@ -3,9 +3,9 @@ export const SITE = {
   wordmark: 'aetheray',
   tagline: 'STUDIO',
   domain: 'https://aetheraystudio.com',
-  title: 'Aetheray — Website, Aplikasi & Sistem Custom',
+  title: 'Aetheray — Website, Aplikasi Mobile & Custom',
   description:
-    'Studio digital yang membangun website, aplikasi web, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda. Konsultasi gratis via WhatsApp.',
+    'Studio digital yang membangun website, aplikasi mobile, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda. Konsultasi gratis via WhatsApp.',
   instagramHandle: '@madebyaetheray',
   instagramUrl: 'https://instagram.com/madebyaetheray',
   email: 'rayasya.dziqi@gmail.com',

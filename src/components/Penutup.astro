@@ -4,9 +4,29 @@ import { SITE, getWhatsAppUrl } from '../config/site';
 const waClosing = getWhatsAppUrl(
   'Halo Aetheray, saya punya ide/masalah bisnis dan ingin menjadwalkan konsultasi gratis.'
 );
+
+const topics = [
+  {
+    label: 'Website',
+    msg: 'Halo Aetheray, saya ingin konsultasi gratis mengenai pembuatan Website untuk usaha saya.',
+  },
+  {
+    label: 'Aplikasi mobile',
+    msg: 'Halo Aetheray, saya ingin konsultasi gratis mengenai pembuatan Aplikasi mobile untuk usaha saya.',
+  },
+  {
+    label: 'Custom',
+    msg: 'Halo Aetheray, saya ingin konsultasi gratis mengenai pembuatan sistem Custom untuk tim saya.',
+  },
+];
 ---
 
-<section id="kontak" class="section section-orange bg-blueprint-orange" aria-labelledby="penutup-heading">
+<section
+  id="kontak"
+  class="section section-orange bg-blueprint-orange"
+  data-section="06 // MULAI PROYEK"
+  aria-labelledby="penutup-heading"
+>
   <div class="container">
     <div class="bp-frame">
       <span class="bp-cross tl" aria-hidden="true"></span>
@@ -14,7 +34,7 @@ const waClosing = getWhatsAppUrl(
       <span class="bp-cross bl" aria-hidden="true"></span>
       <span class="bp-cross br" aria-hidden="true"></span>
 
-      <div class="spec-bar">
+      <div class="spec-bar" data-spec-bar>
         <span class="spec-kicker">06 // MULAI PROYEK ANDA</span>
         <span class="spec-meta">STATUS: SIAP DISKUSI · REV 1.0</span>
       </div>
@@ -24,8 +44,31 @@ const waClosing = getWhatsAppUrl(
           Punya ide atau masalah bisnis? Ceritakan kondisinya.
         </h2>
         <p class="lead">
-          Kirim pesan singkat lewat WhatsApp. Kami bantu memetakan solusi website, aplikasi, atau sistem yang tepat tanpa kerumitan teknis.
+          Pilih topik singkat di bawah (opsional) lalu kirim pesan lewat WhatsApp. Kami bantu memetakan solusi yang paling tepat.
         </p>
+
+        <div class="topic-picker" data-topic-picker data-wa-number={SITE.whatsappNumber}>
+          <span class="topic-label">Pilih topik konsultasi (opsional):</span>
+          <div class="topic-pills" role="group" aria-label="Pilihan topik konsultasi">
+            {
+              topics.map((t) => (
+                <button
+                  type="button"
+                  class="topic-pill"
+                  aria-pressed="false"
+                  data-topic-pill
+                  data-topic-label={t.label}
+                  data-topic-msg={t.msg}
+                >
+                  {t.label}
+                </button>
+              ))
+            }
+          </div>
+          <p class="topic-preview" data-topic-preview aria-live="polite">
+            Pesan awal: konsultasi umum mengenai website/sistem usaha Anda.
+          </p>
+        </div>
 
         <div style="margin-top: 6px;">
           <a
@@ -34,15 +77,17 @@ const waClosing = getWhatsAppUrl(
             rel="noopener noreferrer"
             class="btn btn-dark"
             data-wa-cta="closing"
+            data-closing-wa
+            data-default-href={waClosing}
           >
-            Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+            Konsultasi gratis via WhatsApp <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
 
         <div class="closing-meta">
           <div>
             <span class="closing-meta-label">Layanan</span>
-            <span class="closing-meta-val">Website · Aplikasi · Sistem</span>
+            <span class="closing-meta-val">Website · Mobile · Custom</span>
           </div>
           <div>
             <span class="closing-meta-label">Penawaran</span>

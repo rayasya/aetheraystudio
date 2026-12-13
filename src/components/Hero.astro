@@ -17,46 +17,53 @@ const waHero = getWhatsAppUrl(
     </a>
 
     <nav class="site-nav" aria-label="Navigasi utama">
-      <a href="#masalah">Masalah</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#cara-kerja">Cara kerja</a>
-      <a href="#tentang">Tentang</a>
+      <a href="#masalah" data-nav-link="masalah">Masalah</a>
+      <a href="#layanan" data-nav-link="layanan">Layanan</a>
+      <a href="#cara-kerja" data-nav-link="cara-kerja">Cara kerja</a>
+      <a href="#tentang" data-nav-link="tentang">Tentang</a>
     </nav>
 
-    <a
-      href={waHero}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-primary header-cta"
-      data-wa-cta="header"
-    >
-      Konsultasi
-    </a>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span class="header-status" aria-live="polite" data-section-indicator>
+        <span class="header-status-dot" aria-hidden="true"></span>
+        <span data-section-label>01 // STUDIO DIGITAL</span>
+      </span>
+      <a
+        href={waHero}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary header-cta"
+        data-wa-cta="header"
+      >
+        Konsultasi
+      </a>
+    </div>
   </div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 </header>
 
-<section class="section section-dark bg-blueprint-dark" aria-labelledby="hero-heading">
+<section id="hero" class="section section-dark bg-blueprint-dark" data-section="01 // STUDIO DIGITAL" aria-labelledby="hero-heading">
   <div class="container">
-    <div class="bp-frame">
-      <span class="bp-cross tl" aria-hidden="true"></span>
-      <span class="bp-cross tr" aria-hidden="true"></span>
-      <span class="bp-cross bl" aria-hidden="true"></span>
-      <span class="bp-cross br" aria-hidden="true"></span>
+    <div class="bp-frame" data-hero-stage>
+      <span class="bp-cross tl" data-hero-cross aria-hidden="true"></span>
+      <span class="bp-cross tr" data-hero-cross aria-hidden="true"></span>
+      <span class="bp-cross bl" data-hero-cross aria-hidden="true"></span>
+      <span class="bp-cross br" data-hero-cross aria-hidden="true"></span>
 
-      <div class="spec-bar">
+      <div class="spec-bar" data-spec-bar>
         <span class="spec-kicker">01 // STUDIO DIGITAL</span>
         <span class="spec-meta">AETHERAYSTUDIO.COM · DWG AET-01</span>
       </div>
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-heading" class="display-title">
+          <h1 id="hero-heading" class="display-title" data-hero-stagger>
             Website dan sistem yang <span class="accent-orange">bekerja nyata.</span>
           </h1>
-          <p class="lead">
-            Kami membangun website, aplikasi web, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda.
+          <p class="lead" data-hero-stagger>
+            Kami membangun website, aplikasi mobile, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions" data-hero-stagger>
             <a
               href={waHero}
               target="_blank"
@@ -64,74 +71,121 @@ const waHero = getWhatsAppUrl(
               class="btn btn-primary"
               data-wa-cta="hero"
             >
-              Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+              Konsultasi gratis via WhatsApp <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#cara-kerja" class="btn btn-outline-dark">
-              Lihat cara kerja
+            <a href="#layanan" class="btn btn-outline-dark">
+              Lihat layanan <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
-          <p class="hero-note">LANGSUNG DISKUSI VIA WHATSAPP · TANPA KOMITMEN AWAL</p>
+          <p class="hero-note" data-hero-stagger>LANGSUNG DISKUSI VIA WHATSAPP · TANPA KOMITMEN AWAL</p>
         </div>
 
-        <figure class="hero-visual" aria-label="Skema gerbang digital dan sinar presisi Aetheray">
+        <figure class="hero-visual" aria-label="Logo resmi Aetheray dalam bingkai gambar teknik">
           <svg
             class="hero-schematic"
-            viewBox="0 0 360 440"
-            width="360"
+            data-hero-svg
+            viewBox="0 0 380 440"
+            width="380"
             height="440"
             fill="none"
             role="img"
-            aria-label="Ilustrasi teknis dua lengkungan gerbang dan sinar jingga Aetheray"
+            aria-label="Logo Aetheray dua lengkungan krem dengan swoosh dan sinar jingga di dalam kisi blueprint"
           >
-            <path
-              d="M 180 18 L 180 412 M 24 176 L 336 176"
-              stroke="#2E2B28"
-              stroke-width="1"
-              stroke-dasharray="5 5"
-            />
-            <circle
-              cx="180"
-              cy="176"
-              r="128"
-              stroke="#272421"
-              stroke-width="1"
-              stroke-dasharray="4 6"
-            />
-            <g data-hero-arch>
-              <path
-                d="M 52 384 L 52 176 A 128 128 0 0 1 308 176 L 308 384"
-                stroke="#F2EEE6"
-                stroke-width="2"
-              />
-              <path
-                d="M 84 368 L 84 176 A 96 96 0 0 1 276 176 L 276 368"
-                stroke="#A09A90"
-                stroke-width="1.4"
-              />
-              <path
-                d="M 112 354 L 112 176 A 68 68 0 0 1 248 176 L 248 354"
-                stroke="#F2EEE6"
-                stroke-width="1.6"
-              />
-              <path
-                d="M 76 68 Q 180 128 276 176"
-                stroke="#A09A90"
-                stroke-width="1.2"
-                stroke-dasharray="6 4"
-              />
-            </g>
-            <path
-              data-hero-ray
-              d="M 180 124 Q 186.5 262 180 400 Q 173.5 262 180 124 Z"
-              fill="#FF6B2C"
-            />
-            <path
-              d="M 52 420 L 308 420 M 52 414 L 52 426 M 308 414 L 308 426"
-              stroke="#A09A90"
-              stroke-width="1"
-            />
+              <!-- Lapisan 1: Kisi konstruksi & garis dimensi blueprint -->
+              <g data-hero-cage>
+                <path
+                  d="M 190 22 L 190 402 M 26 178 L 354 178"
+                  stroke="#2B2825"
+                  stroke-width="1"
+                  stroke-dasharray="5 5"
+                />
+                <circle
+                  data-draw-path
+                  cx="190"
+                  cy="178"
+                  r="134"
+                  stroke="#2A2724"
+                  stroke-width="1"
+                  stroke-dasharray="4 6"
+                />
+                <path
+                  data-draw-path
+                  d="M 74 374 L 74 178 A 116 116 0 0 1 306 178 L 306 374"
+                  stroke="#36322E"
+                  stroke-width="1"
+                />
+                <!-- Garis dimensi lebar bawah -->
+                <path
+                  data-draw-path
+                  d="M 96 408 L 284 408 M 96 402 L 96 414 M 284 402 L 284 414"
+                  stroke="#6E6961"
+                  stroke-width="1"
+                />
+                <!-- Garis callout sinar -->
+                <path
+                  data-draw-path
+                  d="M 196 244 L 302 138 L 372 138"
+                  stroke="#FF6B2C"
+                  stroke-width="1"
+                  stroke-opacity="0.75"
+                />
+                <circle cx="196" cy="244" r="3" fill="#FF6B2C" />
+                <text
+                  x="372"
+                  y="130"
+                  text-anchor="end"
+                  fill="#FF6B2C"
+                  font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  font-size="10"
+                  letter-spacing="1.4"
+                >
+                  SINAR · 0°
+                </text>
+                <text
+                  x="190"
+                  y="428"
+                  text-anchor="middle"
+                  fill="#A09A90"
+                  font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  font-size="10"
+                  letter-spacing="1.8"
+                >
+                  SIMBOL RESMI · 1 : 1.68
+                </text>
+              </g>
+
+              <!-- Lapisan 2: Simbol vektor resmi Aetheray (utuh, solid, tajam) -->
+              <g data-hero-mark>
+                <g transform="translate(94, 52) scale(1.92)">
+                  <path
+                    data-logo-part
+                    d="M 24.72 4.0 L 24.83 4.0 L 24.87 5.33 L 25.18 6.78 L 25.54 7.78 L 26.43 9.56 L 27.07 10.56 L 28.22 12.0 L 30.72 14.47 L 33.06 16.32 L 35.06 17.65 L 66.06 35.48 L 68.39 36.9 L 70.39 38.37 L 73.5 41.11 L 74.68 42.33 L 76.35 44.33 L 77.5 45.89 L 78.68 47.78 L 80.3 50.89 L 80.93 52.33 L 81.82 54.78 L 82.68 58.22 L 83.13 61.11 L 83.28 63.11 L 83.28 145.56 L 82.61 145.12 L 75.83 140.78 L 74.39 139.78 L 74.36 139.65 L 74.06 139.56 L 74.17 139.39 L 74.06 139.22 L 74.05 63.56 L 73.9 61.78 L 73.57 59.89 L 73.04 57.78 L 72.38 55.89 L 71.75 54.44 L 70.68 52.44 L 68.68 49.56 L 66.82 47.46 L 64.94 45.75 L 63.72 44.82 L 61.5 43.37 L 34.06 27.54 L 31.83 26.11 L 29.83 24.63 L 27.61 22.74 L 26.54 21.67 L 24.65 19.33 L 23.59 17.56 L 22.73 15.56 L 22.21 13.22 L 22.21 10.11 L 22.65 8.0 L 23.59 5.78 Z"
+                    fill="#F2EEE6"
+                  />
+                  <path
+                    data-logo-part
+                    d="M 48.06 17.37 L 51.5 17.35 L 56.61 17.82 L 60.39 18.48 L 64.06 19.46 L 66.61 20.35 L 70.17 21.86 L 73.28 23.48 L 76.94 25.78 L 80.28 28.31 L 83.17 30.9 L 85.46 33.33 L 87.57 35.89 L 89.72 38.89 L 91.68 42.22 L 93.46 45.89 L 94.83 49.33 L 95.68 52.22 L 96.64 56.44 L 97.02 59.0 L 97.28 62.11 L 97.28 153.11 L 97.28 154.78 L 97.01 154.51 L 96.94 154.56 L 89.06 149.43 L 88.4 148.84 L 88.17 148.78 L 88.28 148.65 L 88.17 148.44 L 88.16 63.56 L 88.02 61.33 L 87.64 58.33 L 86.68 54.11 L 86.05 52.11 L 84.53 48.44 L 83.39 46.22 L 81.94 43.78 L 80.24 41.44 L 78.68 39.56 L 75.17 36.04 L 72.5 33.9 L 70.06 32.23 L 45.17 17.94 L 45.05 17.78 L 44.83 17.78 L 44.72 17.67 L 44.83 17.56 Z"
+                    fill="#F2EEE6"
+                  />
+                  <path
+                    data-logo-part
+                    d="M 23.39 25.56 L 23.61 25.56 L 23.72 25.77 L 25.72 27.47 L 28.06 29.3 L 30.94 31.22 L 30.95 31.33 L 31.28 31.44 L 30.95 31.56 L 30.94 31.65 L 29.06 32.8 L 27.06 34.23 L 23.61 37.15 L 20.92 40.0 L 18.51 43.11 L 16.43 46.56 L 14.87 49.78 L 13.62 53.0 L 12.65 56.78 L 12.09 60.11 L 11.84 63.44 L 11.83 148.44 L 11.72 148.61 L 11.83 148.78 L 11.53 148.88 L 11.5 149.0 L 10.72 149.56 L 5.72 152.78 L 3.06 154.56 L 2.99 154.51 L 2.72 154.78 L 2.72 62.67 L 3.09 58.22 L 3.87 54.0 L 5.06 49.67 L 6.87 45.11 L 8.43 42.0 L 9.85 39.56 L 12.43 35.89 L 16.07 31.67 L 19.39 28.6 Z"
+                    fill="#F2EEE6"
+                  />
+                  <path
+                    data-logo-part
+                    d="M 36.06 34.33 L 45.89 40.01 L 46.06 40.0 L 46.17 40.22 L 43.61 40.9 L 41.61 41.71 L 39.17 42.93 L 37.39 44.0 L 35.94 45.04 L 33.29 47.35 L 31.07 49.89 L 29.85 51.56 L 28.87 53.22 L 27.4 56.44 L 26.43 59.78 L 25.95 63.44 L 25.94 139.22 L 25.83 139.43 L 25.94 139.56 L 25.72 139.61 L 25.16 140.11 L 22.06 142.11 L 16.72 145.56 L 16.72 63.44 L 16.98 60.22 L 17.65 56.67 L 18.62 53.44 L 19.43 51.44 L 20.81 48.67 L 22.73 45.56 L 24.25 43.56 L 25.62 42.0 L 28.83 38.98 L 31.94 36.67 L 34.94 34.93 L 35.72 34.52 L 35.94 34.52 Z"
+                    fill="#F2EEE6"
+                  />
+                  <path
+                    data-hero-ray
+                    d="M 50 54.67 Q 54.6 108.34 50 162.0 Q 45.4 108.34 50 54.67 Z"
+                    fill="#FF6B2C"
+                  />
+                </g>
+              </g>
           </svg>
-          <figcaption class="hero-caption">GERBANG DIGITAL · SINAR PRESISI · AXIS 0°</figcaption>
+          <figcaption class="hero-caption">GERBANG DIGITAL · SINAR PRESISI</figcaption>
         </figure>
       </div>
     </div>

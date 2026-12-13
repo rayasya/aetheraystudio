@@ -3,25 +3,52 @@ import { getWhatsAppUrl } from '../config/site';
 
 const layananList = [
   {
+    id: 'svc-website',
     num: '01',
     node: 'NODE 01',
     title: 'Website',
     desc: 'Company profile dan landing page yang cepat dibuka di ponsel, terstruktur rapi, dan mudah ditemukan.',
     example: 'Contoh: halaman profil usaha, katalog layanan, dan tombol pesan langsung via WhatsApp.',
+    specs: [
+      'Tampilan responsif (ponsel sampai desktop)',
+      'Struktur SEO dasar, sitemap, dan metadata',
+      'Tombol WhatsApp dengan pesan awal siap kirim',
+      'Kode ringan agar cepat dibuka di jaringan seluler',
+    ],
+    ctaLabel: 'Diskusikan Website',
+    waUrl: getWhatsAppUrl('Halo Aetheray, saya ingin berdiskusi mengenai pembuatan Website untuk usaha saya.'),
   },
   {
+    id: 'svc-mobile',
     num: '02',
     node: 'NODE 02',
-    title: 'Aplikasi web',
-    desc: 'Alat kerja berbasis browser untuk menggantikan pencatatan chat dan spreadsheet yang rawan tercecer.',
-    example: 'Contoh: pemesanan jadwal, pencatatan transaksi harian, atau pengelolaan antrean pelanggan.',
+    title: 'Aplikasi mobile',
+    desc: 'Aplikasi Android yang nyaman dipakai di genggaman, ringan, dan dirancang sesuai kebiasaan pengguna Anda.',
+    example: 'Contoh: aplikasi pemesanan pelanggan, absensi dan laporan tim lapangan, atau program loyalitas.',
+    specs: [
+      'Tampilan antarmuka rapi dan nyaman di layar ponsel',
+      'Alur pakai ringkas agar pelanggan atau tim cepat terbiasa',
+      'Terhubung aman dengan server dan data usaha Anda',
+      'Pendampingan sampai siap dirilis ke pengguna',
+    ],
+    ctaLabel: 'Diskusikan Aplikasi mobile',
+    waUrl: getWhatsAppUrl('Halo Aetheray, saya ingin berdiskusi mengenai pembuatan Aplikasi mobile untuk usaha saya.'),
   },
   {
+    id: 'svc-custom',
     num: '03',
     node: 'NODE 03',
-    title: 'Sistem custom',
-    desc: 'Sistem internal yang dirancang khusus mengikuti alur operasional tim Anda agar data terpusat di satu tempat.',
-    example: 'Contoh: dashboard inventori, laporan berkala, dan integrasi beberapa proses kerja.',
+    title: 'Custom',
+    desc: 'Sistem digital yang dirancang khusus mengikuti alur kerja unik bisnis Anda — mulai dari dashboard internal sampai integrasi antar layanan.',
+    example: 'Contoh: sistem inventori, aplikasi web internal, otomasi pencatatan, dan laporan terpusat.',
+    specs: [
+      'Arsitektur modular agar mudah ditambah fitur nanti',
+      'Dashboard ringkas untuk memantau operasional harian',
+      'Integrasi ke alur kerja atau API yang sudah ada',
+      'Dokumentasi dasar dan serah terima penuh ke tim Anda',
+    ],
+    ctaLabel: 'Diskusikan Sistem custom',
+    waUrl: getWhatsAppUrl('Halo Aetheray, saya ingin berdiskusi mengenai pembuatan sistem Custom untuk usaha saya.'),
   },
 ];
 
@@ -30,11 +57,11 @@ const waMid = getWhatsAppUrl(
 );
 ---
 
-<section id="layanan" class="section section-light" aria-labelledby="layanan-heading">
+<section id="layanan" class="section section-light" data-section="03 // LAYANAN" aria-labelledby="layanan-heading">
   <div class="container">
-    <div class="spec-bar">
+    <div class="spec-bar" data-spec-bar>
       <span class="spec-kicker">03 // LAYANAN</span>
-      <span class="spec-meta">MODULAR PIPELINE · NODE 01–03</span>
+      <span class="spec-meta">KLIK TIAP BARIS UNTUK RUANG LINGKUP</span>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px;">
@@ -42,23 +69,61 @@ const waMid = getWhatsAppUrl(
         Tiga layanan inti untuk <span class="accent-terracotta">usaha Anda.</span>
       </h2>
       <p class="lead">
-        Tidak semua usaha butuh aplikasi rumit. Kami bantu memilih bentuk yang paling tepat guna sesuai tahap bisnis Anda saat ini.
+        Tidak semua usaha butuh aplikasi rumit. Pilih baris di bawah untuk melihat rincian ruang lingkup masing-masing layanan.
       </p>
     </div>
 
     <ol class="service-list">
       {
         layananList.map((item) => (
-          <li class="service-row" data-reveal>
-            <span class="service-num" aria-hidden="true">{item.num}</span>
-            <div class="service-content">
-              <div class="service-heading">
-                <span class="card-tag">{item.node}</span>
-                <h3 class="service-title">{item.title}</h3>
+          <li class="service-row" data-service-row data-open="false" data-reveal>
+            <button
+              type="button"
+              class="service-trigger"
+              aria-expanded="false"
+              aria-controls={item.id}
+              data-service-trigger
+            >
+              <span class="service-num" aria-hidden="true">{item.num}</span>
+              <div class="service-content">
+                <div class="service-heading">
+                  <span class="card-tag">{item.node}</span>
+                  <h3 class="service-title">{item.title}</h3>
+                </div>
+                <div class="service-detail">
+                  <p class="card-body">{item.desc}</p>
+                  <p class="service-example">{item.example}</p>
+                </div>
               </div>
-              <div class="service-detail">
-                <p class="card-body">{item.desc}</p>
-                <p class="service-example">{item.example}</p>
+              <span class="service-toggle-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div id={item.id} class="service-panel">
+              <div class="service-panel-inner">
+                <div class="service-panel-body">
+                  <div class="service-spec-box">
+                    <span class="card-tag" style="color: var(--orange);">
+                      SPEC // YANG ANDA DAPATKAN
+                    </span>
+                    <ul class="service-spec-list">
+                      {item.specs.map((sp) => <li>{sp}</li>)}
+                    </ul>
+                    <div class="service-panel-cta">
+                      <span style="font-size: 0.9rem; color: var(--text-muted);">
+                        Ruang lingkup akhir disesuaikan saat diskusi awal.
+                      </span>
+                      <a
+                        href={item.waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary"
+                        style="min-height: 44px; padding: 10px 18px; font-size: 0.92rem;"
+                      >
+                        {item.ctaLabel} <span class="btn-arrow" aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </li>
@@ -77,7 +142,7 @@ const waMid = getWhatsAppUrl(
         class="btn btn-dark"
         data-wa-cta="layanan"
       >
-        Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+        Konsultasi gratis via WhatsApp <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </div>

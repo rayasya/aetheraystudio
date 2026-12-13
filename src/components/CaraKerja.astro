@@ -4,53 +4,79 @@ const steps = [
     num: '01',
     title: 'Diskusi',
     desc: 'Kami pahami kebutuhan, target pengguna, serta batasan waktu dan anggaran Anda sebelum menulis kode.',
+    deliverable: 'Ringkasan kebutuhan, ruang lingkup kerja, dan estimasi jadwal yang disepakati bersama.',
   },
   {
     num: '02',
     title: 'Rancang',
     desc: 'Alur halaman dan komponen disusun secara modular dan konsisten agar mudah dipahami dan dikembangkan.',
+    deliverable: 'Rancangan tampilan (layout ponsel & desktop) yang bisa Anda tinjau sebelum tahap koding.',
   },
   {
     num: '03',
     title: 'Bangun',
     desc: 'Kode ditulis bersih, ringan di ponsel, dan diukur kecepatannya sebelum masuk tahap serah terima.',
+    deliverable: 'Tautan pratinjau langsung untuk Anda coba sendiri di ponsel dan desktop.',
   },
   {
     num: '04',
     title: 'Luncurkan',
     desc: 'Pengujian alur utama dilakukan tuntas, lalu website atau sistem dipublikasikan di domain Anda.',
+    deliverable: 'Situs aktif di domain Anda dengan HTTPS, sitemap aktif, dan panduan pemakaian ringkas.',
   },
 ];
 ---
 
-<section id="cara-kerja" class="section section-dark" aria-labelledby="cara-kerja-heading">
+<section id="cara-kerja" class="section section-dark" data-section="04 // CARA KERJA" aria-labelledby="cara-kerja-heading">
   <div class="container">
-    <div class="spec-bar">
+    <div class="spec-bar" data-spec-bar>
       <span class="spec-kicker">04 // CARA KERJA</span>
-      <span class="spec-meta">SOP-AET · PHASE 01–04</span>
+      <span class="spec-meta">PILIH FASE UNTUK MELIHAT HASIL TIAP TAHAP</span>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px;">
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
       <h2 id="cara-kerja-heading" class="section-title">
         Empat langkah yang <span class="accent-orange">terstruktur.</span>
       </h2>
       <p class="lead">
-        Proyek yang rapi selalu dimulai dari proses yang jelas. Anda tahu apa yang sedang dikerjakan di setiap tahap.
+        Proyek yang rapi selalu dimulai dari proses yang jelas. Pilih salah satu fase untuk melihat keluaran yang Anda terima di tahap tersebut.
       </p>
+    </div>
+
+    <div class="process-rail" aria-hidden="true">
+      <div class="process-rail-fill" data-process-rail></div>
     </div>
 
     <ol class="grid-4" style="list-style: none; padding: 0;">
       {
         steps.map((step, i) => (
-          <li class="card-dark" data-reveal>
-            <span class="card-tag" style={i === 3 ? 'color: var(--orange);' : undefined}>
-              PHASE {step.num}
-            </span>
-            <h3 class="card-title">{step.title}</h3>
-            <p class="card-body">{step.desc}</p>
+          <li data-reveal>
+            <button
+              type="button"
+              class="card-dark process-card"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-process-step={String(i + 1)}
+              data-process-title={`PHASE ${step.num} · ${step.title.toUpperCase()}`}
+              data-process-deliverable={step.deliverable}
+            >
+              <span class="card-tag">PHASE {step.num}</span>
+              <h3 class="card-title">{step.title}</h3>
+              <p class="card-body">{step.desc}</p>
+            </button>
           </li>
         ))
       }
     </ol>
+
+    <div class="process-deliverable" aria-live="polite" data-process-output>
+      <div>
+        <span class="process-deliverable-tag" data-deliverable-tag>
+          HASIL PHASE 01 · DISKUSI
+        </span>
+        <p class="process-deliverable-text" data-deliverable-text>
+          {steps[0].deliverable}
+        </p>
+      </div>
+    </div>
   </div>
 </section>
