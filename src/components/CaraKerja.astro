@@ -1,0 +1,56 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Diskusi',
+    desc: 'Kami pahami kebutuhan, target pengguna, serta batasan waktu dan anggaran Anda sebelum menulis kode.',
+  },
+  {
+    num: '02',
+    title: 'Rancang',
+    desc: 'Alur halaman dan komponen disusun secara modular dan konsisten agar mudah dipahami dan dikembangkan.',
+  },
+  {
+    num: '03',
+    title: 'Bangun',
+    desc: 'Kode ditulis bersih, ringan di ponsel, dan diukur kecepatannya sebelum masuk tahap serah terima.',
+  },
+  {
+    num: '04',
+    title: 'Luncurkan',
+    desc: 'Pengujian alur utama dilakukan tuntas, lalu website atau sistem dipublikasikan di domain Anda.',
+  },
+];
+---
+
+<section id="cara-kerja" class="section section-dark" aria-labelledby="cara-kerja-heading">
+  <div class="container">
+    <div class="spec-bar">
+      <span class="spec-kicker">04 // CARA KERJA</span>
+      <span class="spec-meta">SOP-AET · PHASE 01–04</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px;">
+      <h2 id="cara-kerja-heading" class="section-title">
+        Empat langkah yang <span class="accent-orange">terstruktur.</span>
+      </h2>
+      <p class="lead">
+        Proyek yang rapi selalu dimulai dari proses yang jelas. Anda tahu apa yang sedang dikerjakan di setiap tahap.
+      </p>
+    </div>
+
+    <ol class="grid-4" style="list-style: none; padding: 0;">
+      {
+        steps.map((step, i) => (
+          <li class="card-dark" data-reveal>
+            <span class="card-tag" style={i === 3 ? 'color: var(--orange);' : undefined}>
+              PHASE {step.num}
+            </span>
+            <h3 class="card-title">{step.title}</h3>
+            <p class="card-body">{step.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

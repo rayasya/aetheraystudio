@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Masalah from '../components/Masalah.astro';
+import Layanan from '../components/Layanan.astro';
+import CaraKerja from '../components/CaraKerja.astro';
+import Tentang from '../components/Tentang.astro';
+import Penutup from '../components/Penutup.astro';
+// ProyekContoh.astro disembunyikan dulu di v1; tinggal import & tampilkan kembali saat siap.
+---
+
+<BaseLayout>
+  <main id="konten-utama">
+    <Hero />
+    <Masalah />
+    <Layanan />
+    <CaraKerja />
+    <Tentang />
+    <Penutup />
+  </main>
+</BaseLayout>

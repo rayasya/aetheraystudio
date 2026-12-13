@@ -1,0 +1,139 @@
+---
+import { SITE, getWhatsAppUrl } from '../config/site';
+
+const waHero = getWhatsAppUrl(
+  'Halo Aetheray, saya ingin konsultasi gratis mengenai pembuatan website atau sistem untuk usaha saya.'
+);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="Beranda Aetheray Studio">
+      <img src="/logo.svg" alt="" width="24" height="40" aria-hidden="true" />
+      <span class="brand-wordmark">
+        <span class="brand-name">{SITE.wordmark}</span>
+        <span class="brand-studio">{SITE.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a href="#masalah">Masalah</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+
+    <a
+      href={waHero}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary header-cta"
+      data-wa-cta="header"
+    >
+      Konsultasi
+    </a>
+  </div>
+</header>
+
+<section class="section section-dark bg-blueprint-dark" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="bp-frame">
+      <span class="bp-cross tl" aria-hidden="true"></span>
+      <span class="bp-cross tr" aria-hidden="true"></span>
+      <span class="bp-cross bl" aria-hidden="true"></span>
+      <span class="bp-cross br" aria-hidden="true"></span>
+
+      <div class="spec-bar">
+        <span class="spec-kicker">01 // STUDIO DIGITAL</span>
+        <span class="spec-meta">AETHERAYSTUDIO.COM · DWG AET-01</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="display-title">
+            Website dan sistem yang <span class="accent-orange">bekerja nyata.</span>
+          </h1>
+          <p class="lead">
+            Kami membangun website, aplikasi web, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda.
+          </p>
+          <div class="hero-actions">
+            <a
+              href={waHero}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-wa-cta="hero"
+            >
+              Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+            </a>
+            <a href="#cara-kerja" class="btn btn-outline-dark">
+              Lihat cara kerja
+            </a>
+          </div>
+          <p class="hero-note">LANGSUNG DISKUSI VIA WHATSAPP · TANPA KOMITMEN AWAL</p>
+        </div>
+
+        <figure class="hero-visual" aria-label="Skema gerbang digital dan sinar presisi Aetheray">
+          <svg
+            class="hero-schematic"
+            viewBox="0 0 360 440"
+            width="360"
+            height="440"
+            fill="none"
+            role="img"
+            aria-label="Ilustrasi teknis dua lengkungan gerbang dan sinar jingga Aetheray"
+          >
+            <path
+              d="M 180 18 L 180 412 M 24 176 L 336 176"
+              stroke="#2E2B28"
+              stroke-width="1"
+              stroke-dasharray="5 5"
+            />
+            <circle
+              cx="180"
+              cy="176"
+              r="128"
+              stroke="#272421"
+              stroke-width="1"
+              stroke-dasharray="4 6"
+            />
+            <g data-hero-arch>
+              <path
+                d="M 52 384 L 52 176 A 128 128 0 0 1 308 176 L 308 384"
+                stroke="#F2EEE6"
+                stroke-width="2"
+              />
+              <path
+                d="M 84 368 L 84 176 A 96 96 0 0 1 276 176 L 276 368"
+                stroke="#A09A90"
+                stroke-width="1.4"
+              />
+              <path
+                d="M 112 354 L 112 176 A 68 68 0 0 1 248 176 L 248 354"
+                stroke="#F2EEE6"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 76 68 Q 180 128 276 176"
+                stroke="#A09A90"
+                stroke-width="1.2"
+                stroke-dasharray="6 4"
+              />
+            </g>
+            <path
+              data-hero-ray
+              d="M 180 124 Q 186.5 262 180 400 Q 173.5 262 180 124 Z"
+              fill="#FF6B2C"
+            />
+            <path
+              d="M 52 420 L 308 420 M 52 414 L 52 426 M 308 414 L 308 426"
+              stroke="#A09A90"
+              stroke-width="1"
+            />
+          </svg>
+          <figcaption class="hero-caption">GERBANG DIGITAL · SINAR PRESISI · AXIS 0°</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

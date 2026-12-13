@@ -1,0 +1,84 @@
+---
+import { getWhatsAppUrl } from '../config/site';
+
+const layananList = [
+  {
+    num: '01',
+    node: 'NODE 01',
+    title: 'Website',
+    desc: 'Company profile dan landing page yang cepat dibuka di ponsel, terstruktur rapi, dan mudah ditemukan.',
+    example: 'Contoh: halaman profil usaha, katalog layanan, dan tombol pesan langsung via WhatsApp.',
+  },
+  {
+    num: '02',
+    node: 'NODE 02',
+    title: 'Aplikasi web',
+    desc: 'Alat kerja berbasis browser untuk menggantikan pencatatan chat dan spreadsheet yang rawan tercecer.',
+    example: 'Contoh: pemesanan jadwal, pencatatan transaksi harian, atau pengelolaan antrean pelanggan.',
+  },
+  {
+    num: '03',
+    node: 'NODE 03',
+    title: 'Sistem custom',
+    desc: 'Sistem internal yang dirancang khusus mengikuti alur operasional tim Anda agar data terpusat di satu tempat.',
+    example: 'Contoh: dashboard inventori, laporan berkala, dan integrasi beberapa proses kerja.',
+  },
+];
+
+const waMid = getWhatsAppUrl(
+  'Halo Aetheray, saya ingin berdiskusi mengenai layanan yang paling sesuai untuk usaha saya.'
+);
+---
+
+<section id="layanan" class="section section-light" aria-labelledby="layanan-heading">
+  <div class="container">
+    <div class="spec-bar">
+      <span class="spec-kicker">03 // LAYANAN</span>
+      <span class="spec-meta">MODULAR PIPELINE · NODE 01–03</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px;">
+      <h2 id="layanan-heading" class="section-title">
+        Tiga layanan inti untuk <span class="accent-terracotta">usaha Anda.</span>
+      </h2>
+      <p class="lead">
+        Tidak semua usaha butuh aplikasi rumit. Kami bantu memilih bentuk yang paling tepat guna sesuai tahap bisnis Anda saat ini.
+      </p>
+    </div>
+
+    <ol class="service-list">
+      {
+        layananList.map((item) => (
+          <li class="service-row" data-reveal>
+            <span class="service-num" aria-hidden="true">{item.num}</span>
+            <div class="service-content">
+              <div class="service-heading">
+                <span class="card-tag">{item.node}</span>
+                <h3 class="service-title">{item.title}</h3>
+              </div>
+              <div class="service-detail">
+                <p class="card-body">{item.desc}</p>
+                <p class="service-example">{item.example}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mid-cta">
+      <p style="font-size: 1.05rem; font-weight: 500; max-width: 44ch;">
+        Belum yakin mana yang paling cocok untuk usaha Anda? Ceritakan kondisinya secara singkat.
+      </p>
+      <a
+        href={waMid}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-dark"
+        data-wa-cta="layanan"
+      >
+        Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import { SITE, getWhatsAppUrl } from '../config/site';
+
+const waClosing = getWhatsAppUrl(
+  'Halo Aetheray, saya punya ide/masalah bisnis dan ingin menjadwalkan konsultasi gratis.'
+);
+---
+
+<section id="kontak" class="section section-orange bg-blueprint-orange" aria-labelledby="penutup-heading">
+  <div class="container">
+    <div class="bp-frame">
+      <span class="bp-cross tl" aria-hidden="true"></span>
+      <span class="bp-cross tr" aria-hidden="true"></span>
+      <span class="bp-cross bl" aria-hidden="true"></span>
+      <span class="bp-cross br" aria-hidden="true"></span>
+
+      <div class="spec-bar">
+        <span class="spec-kicker">06 // MULAI PROYEK ANDA</span>
+        <span class="spec-meta">STATUS: SIAP DISKUSI · REV 1.0</span>
+      </div>
+
+      <div class="closing-inner" data-reveal>
+        <h2 id="penutup-heading" class="display-title" style="max-width: 15ch;">
+          Punya ide atau masalah bisnis? Ceritakan kondisinya.
+        </h2>
+        <p class="lead">
+          Kirim pesan singkat lewat WhatsApp. Kami bantu memetakan solusi website, aplikasi, atau sistem yang tepat tanpa kerumitan teknis.
+        </p>
+
+        <div style="margin-top: 6px;">
+          <a
+            href={waClosing}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-dark"
+            data-wa-cta="closing"
+          >
+            Konsultasi gratis via WhatsApp <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="closing-meta">
+          <div>
+            <span class="closing-meta-label">Layanan</span>
+            <span class="closing-meta-val">Website · Aplikasi · Sistem</span>
+          </div>
+          <div>
+            <span class="closing-meta-label">Penawaran</span>
+            <span class="closing-meta-val">Konsultasi Gratis</span>
+          </div>
+          <div>
+            <span class="closing-meta-label">Instagram</span>
+            <span class="closing-meta-val">{SITE.instagramHandle}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="/" class="brand-link" aria-label="Aetheray Studio">
+        <img src="/logo.svg" alt="" width="22" height="36" loading="lazy" aria-hidden="true" />
+        <span class="brand-wordmark">
+          <span class="brand-name">{SITE.wordmark}</span>
+          <span class="brand-studio">{SITE.tagline}</span>
+        </span>
+      </a>
+      <p class="footer-copy">© 2026 {SITE.name} Studio. Website, aplikasi, dan sistem digital.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href={waClosing} target="_blank" rel="noopener noreferrer" data-wa-cta="footer">
+        WhatsApp
+      </a>
+      <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+        Instagram {SITE.instagramHandle}
+      </a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </div>
+</footer>

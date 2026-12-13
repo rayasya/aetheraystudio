@@ -1,0 +1,86 @@
+---
+import { getWhatsAppUrl } from '../config/site';
+
+const waDemo = getWhatsAppUrl(
+  'Halo Aetheray, saya melihat konsep website barbershop di aetheraystudio.com dan ingin berdiskusi untuk usaha saya.'
+);
+---
+
+<section id="proyek-contoh" class="section section-surface" aria-labelledby="proyek-heading">
+  <div class="container">
+    <div class="spec-bar">
+      <span class="spec-kicker">05 // PROYEK CONTOH</span>
+      <span class="spec-meta">KONSEP DEMO · VIEWPORT 16:10</span>
+    </div>
+
+    <div class="showcase-wrap">
+      <div class="showcase-frame" data-reveal>
+        <span class="showcase-ray" aria-hidden="true"></span>
+        <div class="browser-mock" role="img" aria-label="Mockup konsep halaman utama website barbershop dengan tombol pesan via WhatsApp">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>kala-barbershop · konsep demo</span>
+            <span>KONSEP</span>
+          </div>
+
+          <div class="browser-body">
+            <div class="mock-nav">
+              <span>KALA BARBERSHOP</span>
+              <span class="mock-nav-links">Layanan · Jam Buka · Lokasi</span>
+            </div>
+
+            <span class="mock-tag">POTONGAN RAPI, TANPA ANTRE LAMA</span>
+            <p class="mock-h">Pesan jadwal cukur langsung lewat WhatsApp.</p>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              Buka setiap hari 10.00 – 21.00. Lihat daftar layanan dan estimasi durasi sebelum datang.
+            </p>
+            <span class="mock-pill" aria-hidden="true">Pesan via WhatsApp →</span>
+
+            <div class="mock-strip">
+              <div>
+                <strong>01 Haircut</strong>
+                <span>30 menit</span>
+              </div>
+              <div>
+                <strong>02 Beard Trim</strong>
+                <span>20 menit</span>
+              </div>
+              <div>
+                <strong style="color: var(--terracotta);">03 Lengkap</strong>
+                <span>45 menit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-info" data-reveal>
+        <span class="badge-konsep">Proyek contoh · Konsep</span>
+        <h2 id="proyek-heading" class="section-title">
+          Contoh proyek: website <span class="accent-orange">barbershop.</span>
+        </h2>
+        <p class="lead">
+          Ini adalah studi konsep (bukan proyek klien) untuk menggambarkan bagaimana usaha jasa yang antreannya diatur lewat chat bisa dirapikan dalam satu halaman cepat.
+        </p>
+        <ul class="feature-list">
+          <li>Daftar layanan, estimasi durasi, dan harga yang mudah dibaca di ponsel.</li>
+          <li>Jam buka dan lokasi usaha tampil jelas tanpa perlu tanya berulang di chat.</li>
+          <li>Tombol pesan jadwal langsung mengarah ke WhatsApp dengan format pesan siap kirim.</li>
+        </ul>
+        <div style="margin-top: 8px;">
+          <a
+            href={waDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-dark"
+            data-wa-cta="proyek-contoh"
+          >
+            Sesuaikan untuk usaha Anda <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

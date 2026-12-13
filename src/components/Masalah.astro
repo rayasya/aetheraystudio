@@ -1,0 +1,52 @@
+---
+const masalahList = [
+  {
+    tag: 'MASALAH 01',
+    title: 'Usaha belum meyakinkan',
+    desc: 'Website yang menampilkan kredibilitas dengan struktur jelas.',
+    accent: false,
+  },
+  {
+    tag: 'MASALAH 02',
+    title: 'Pengunjung tidak bertindak',
+    desc: 'Halaman yang mengarahkan pengunjung ke satu tindakan utama.',
+    accent: false,
+  },
+  {
+    tag: 'MASALAH 03',
+    title: 'Pekerjaan masih manual',
+    desc: 'Sistem yang mengikuti alur kerja tim Anda.',
+    accent: true,
+  },
+];
+---
+
+<section id="masalah" class="section section-surface" aria-labelledby="masalah-heading">
+  <div class="container">
+    <div class="spec-bar">
+      <span class="spec-kicker">02 // MASALAH</span>
+      <span class="spec-meta">DIAGNOSA KEBUTUHAN USAHA</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px;">
+      <h2 id="masalah-heading" class="section-title">
+        Tiga masalah yang <span class="accent-orange">kami selesaikan.</span>
+      </h2>
+      <p class="lead">
+        Banyak bisnis kehilangan calon pelanggan bukan karena produknya kurang bagus, melainkan karena informasi tidak rapi dan alur kerja masih serba manual.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      {
+        masalahList.map((item) => (
+          <article class={`card-dark ${item.accent ? 'card-masalah-accent' : ''}`} data-reveal>
+            <span class="card-tag">{item.tag}</span>
+            <h3 class="card-title">{item.title}</h3>
+            <p class="card-body">{item.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
