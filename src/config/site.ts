@@ -8,7 +8,7 @@ export const SITE = {
     'Studio digital yang membangun website, aplikasi mobile, dan sistem custom yang cepat, rapi, dan fokus pada hasil bisnis Anda. Konsultasi gratis via WhatsApp.',
   instagramHandle: '@madebyaetheray',
   instagramUrl: 'https://instagram.com/madebyaetheray',
-  email: 'rayasya.dziqi@gmail.com',
+  email: 'hello@aetheraystudio.com',
   whatsappNumber: '6283115761027',
   whatsappDefaultMessage:
     'Halo Aetheray, saya ingin konsultasi gratis mengenai pembuatan website/sistem untuk usaha saya.',
